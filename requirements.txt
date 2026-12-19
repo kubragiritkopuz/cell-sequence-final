@@ -1,0 +1,10 @@
+# Python 3.11 ile test edilmiştir (yerel analiz). U-Net eğitimi Google Colab'da yapılır.
+numpy
+scipy
+pandas
+scikit-image
+opencv-python
+matplotlib
+tifffile
+imagecodecs    # veri setindeki LZW sıkıştırmalı TIFF'leri okumak için gerekli
+ipykernel

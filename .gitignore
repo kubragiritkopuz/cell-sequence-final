@@ -1,0 +1,12 @@
+data/
+.venv/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+~$*
+*.docx
+*.png
+*.pth
+unet_out/
+blind/
