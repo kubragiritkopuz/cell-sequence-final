@@ -1,0 +1,8 @@
+{
+  "A_cpu": 90.76448896773891,
+  "B_cpu": 1766.5193070645216,
+  "B_gpu": 129.7324346774241,
+  "cpu": "Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "threads": 1,
+  "gpu": "Tesla T4"
+}

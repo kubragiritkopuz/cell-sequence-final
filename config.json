@@ -1,0 +1,117 @@
+{
+  "seed": 31083,
+  "label_map": {
+    "01": 0,
+    "02": 1
+  },
+  "blocks": {
+    "test": "000-016",
+    "val": "022-037",
+    "train": "043-091",
+    "buffer": "017-021, 038-042"
+  },
+  "method_A": {
+    "base": "vize nihai pipeline",
+    "cfg": {
+      "min_area": 75,
+      "intensity": "clahe",
+      "intensity_params": {
+        "clip": 4.0,
+        "tile": 8
+      },
+      "filter": "gaussian",
+      "filter_params": {
+        "ksize": 5
+      },
+      "filter_order": "before",
+      "seg": "kmeans",
+      "seg_params": {
+        "k": 3
+      },
+      "morph_steps": [
+        [
+          "open",
+          5
+        ],
+        [
+          "close",
+          5
+        ],
+        [
+          "fill",
+          0
+        ]
+      ]
+    },
+    "choice": "A1_vize+doldurma",
+    "raw_mask": "k-means eşiği"
+  },
+  "method_B": {
+    "model": "UNet_Starter (16-32-64-128, darboğaz 256)",
+    "best_epoch": 6,
+    "threshold": 0.5,
+    "unet_config": "unet_config.json"
+  },
+  "postprocess": {
+    "candidates": [
+      "P0_yok",
+      "P1_doldur+kucuk",
+      "P2_ac+kapa+doldur+kucuk",
+      "P3_P2+watershed"
+    ],
+    "choice": {
+      "A": "P2_ac+kapa+doldur+kucuk",
+      "B": "P1_doldur+kucuk"
+    },
+    "min_area": 75,
+    "ws_min_distance": 15,
+    "connectivity": 8,
+    "border_rule": "kenara değen nesneler sayımda tutulur, öznitelikten çıkarılır"
+  },
+  "features": {
+    "names": [
+      "int_mean",
+      "int_median",
+      "int_std",
+      "int_min",
+      "int_max",
+      "int_skew",
+      "int_kurt",
+      "int_entropy",
+      "area",
+      "perimeter",
+      "circularity",
+      "eccentricity",
+      "solidity",
+      "major_axis",
+      "minor_axis",
+      "axis_ratio",
+      "glcm_contrast",
+      "glcm_dissimilarity",
+      "glcm_homogeneity",
+      "glcm_energy",
+      "glcm_asm",
+      "glcm_correlation",
+      "glcm_joint_entropy",
+      "glcm_max_prob"
+    ],
+    "intensity_range": [
+      0.0,
+      255.0
+    ],
+    "hist_bins": 256,
+    "std_ddof": 0,
+    "skew_kurt": "scipy bias=False, fisher=True",
+    "glcm_levels": 32,
+    "glcm_distance": 1,
+    "glcm_angles": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "glcm": "simetrik, normalize, yalnız iki ucu çekirdek içinde çiftler",
+    "perimeter": "skimage regionprops perimeter",
+    "zero_division": "NA"
+  }
+}
