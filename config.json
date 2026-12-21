@@ -113,5 +113,79 @@
     "glcm": "simetrik, normalize, yalnız iki ucu çekirdek içinde çiftler",
     "perimeter": "skimage regionprops perimeter",
     "zero_division": "NA"
+  },
+  "classification": {
+    "rule": "standartlaştırılmış en yakın sınıf merkezi (Öklid), eşitlikte sınıf 0",
+    "positive_class": 1,
+    "selected_cell_features": {
+      "A": [
+        "glcm_homogeneity",
+        "int_skew",
+        "glcm_correlation",
+        "int_kurt",
+        "circularity",
+        "int_min",
+        "solidity",
+        "axis_ratio",
+        "minor_axis",
+        "major_axis"
+      ],
+      "B": [
+        "glcm_dissimilarity",
+        "int_skew",
+        "int_kurt",
+        "minor_axis",
+        "axis_ratio",
+        "circularity",
+        "solidity",
+        "int_min",
+        "perimeter",
+        "major_axis"
+      ]
+    },
+    "selected_frame_features": {
+      "A": [
+        "glcm_max_prob_median",
+        "int_median_std",
+        "glcm_joint_entropy_mean",
+        "int_std_std",
+        "int_skew_mean",
+        "int_skew_median",
+        "int_entropy_std",
+        "perimeter_std",
+        "int_kurt_median",
+        "circularity_mean"
+      ],
+      "B": [
+        "int_median_std",
+        "glcm_homogeneity_median",
+        "glcm_dissimilarity_mean",
+        "int_max_median",
+        "glcm_asm_mean",
+        "int_skew_median",
+        "int_max_std",
+        "glcm_correlation_median",
+        "int_entropy_std",
+        "area_std"
+      ]
+    },
+    "D11": {
+      "A": {
+        "feature": "glcm_homogeneity",
+        "threshold": 0.5420284009340096,
+        "high_class": 1
+      },
+      "B": {
+        "feature": "glcm_dissimilarity",
+        "threshold": 1.2465471793479792,
+        "high_class": 0
+      }
+    },
+    "D12_choice": {
+      "A": "D10",
+      "B": "D10"
+    },
+    "D15_texture": "çekirdek içi min–maks, L=32, d=1",
+    "vote_rule": "çoğunluk → eşitlikte ortalama merkez uzaklığı → sınıf 0; çekirdek yoksa karar yok"
   }
 }
