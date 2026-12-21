@@ -1,0 +1,7 @@
+sequence,grup_1,grup_2,iz_1,iz_2,ortak_iz,grup2_orani
+01,train,val,27,24,24,1.0
+01,train,test,27,23,22,0.957
+01,val,test,24,23,22,0.957
+02,train,val,41,29,26,0.897
+02,train,test,41,32,21,0.656
+02,val,test,29,32,22,0.688
