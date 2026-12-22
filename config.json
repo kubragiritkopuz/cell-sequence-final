@@ -187,5 +187,40 @@
     },
     "D15_texture": "çekirdek içi min–maks, L=32, d=1",
     "vote_rule": "çoğunluk → eşitlikte ortalama merkez uzaklığı → sınıf 0; çekirdek yoksa karar yok"
+  },
+  "controls": {
+    "preprocessing": {
+      "versions": [
+        "raw",
+        "minmax",
+        "clahe"
+      ],
+      "masks": "sabit (her yöntemin kendi maskesi)",
+      "minmax": "kare bazlı (x-min)/(max-min) → [0,1]; sabit kare → 0 ve işaretlenir",
+      "clahe": {
+        "input": "kare min–maks × 255, yuvarlama, uint8",
+        "clipLimit": 2.0,
+        "tileGridSize": [
+          8,
+          8
+        ],
+        "output": "/255 → [0,1]"
+      },
+      "refit": "öznitelik, ölçekleme ve merkezler her sürümde geliştirmede yeniden",
+      "feature_range": "raw: [0,255]; minmax/clahe: [0,1]"
+    },
+    "boundary": {
+      "frames": "GT'li, tampon dışı kareler",
+      "match": "IoU ≥ 0.50, en yüksek IoU'dan bire bir (açgözlü)",
+      "features": [
+        "area",
+        "perimeter",
+        "circularity",
+        "int_mean",
+        "glcm_contrast",
+        "int_entropy"
+      ],
+      "error": "|yöntem − GT| (mutlak) ve |yöntem − GT| / |GT| (göreli)"
+    }
   }
 }
