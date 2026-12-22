@@ -1,0 +1,15 @@
+input,split,dim,n0,n1,balanced_accuracy,f1
+1 · Tüm kare ortalaması,val,1,16,16,1.0,1.0
+1 · Tüm kare ortalaması,test,1,17,17,1.0,1.0
+"2 · Arka plan, 8 yoğunluk",val,8,16,16,1.0,1.0
+"2 · Arka plan, 8 yoğunluk",test,8,17,17,0.9411764705882353,0.9375
+3 · Çekirdek ort. kare ortalaması (A),val,1,16,16,1.0,1.0
+3 · Çekirdek ort. kare ortalaması (A),test,1,17,17,1.0,1.0
+3 · Çekirdek ort. kare ortalaması (B),val,1,16,16,1.0,1.0
+3 · Çekirdek ort. kare ortalaması (B),test,1,17,17,1.0,1.0
+"Ek · Arka plan, 8 GLCM",val,8,16,16,1.0,1.0
+"Ek · Arka plan, 8 GLCM",test,8,17,17,1.0,1.0
+A-D13 (72 sütun),val,71,16,16,1.0,1.0
+A-D13 (72 sütun),test,71,17,17,0.9705882352941176,0.9714285714285714
+B-D13 (72 sütun),val,71,16,16,0.9375,0.9411764705882353
+B-D13 (72 sütun),test,71,17,17,0.9705882352941176,0.9714285714285714
